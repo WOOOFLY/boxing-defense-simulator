@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141714">
+  <meta name="description" content="拳击防守模拟训练：摄像头动作识别、即时反馈、自由调节出拳频率。">
+  <title>RINGLAB · 拳击防守训练</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main>
+    <div class="workspace">
+      <section class="calibration-page" id="calibrationPage" aria-label="姿态校准页面">
+        <div class="calibration-heading"><span class="calibration-brand">R<span>·</span>RINGLAB</span></div>
+        <div class="calibration-layout">
+          <div class="calibration-copy">
+            <h1>先找到你的<br><em>预备位置。</em></h1>
+            <div class="calibration-checks"><span>01 <b>上半身完整入镜</b></span><span>02 <b>双手自然护头</b></span><span>03 <b>校准 5 秒 + 训练准备 3 秒</b></span></div>
+            <div class="calibration-status" role="status" aria-live="polite"><span class="calibration-status-dot"></span><div><strong id="calibrationTitle">正在准备摄像头</strong><small id="calibrationDetail">请允许浏览器访问摄像头</small></div></div>
+            <div class="calibration-progress-heading"><span>姿态校准进度</span><output id="calibrationPercent">0%</output></div>
+            <div class="calibration-progress"><i id="calibrationProgress"></i></div>
+            <button class="button primary calibration-action" id="calibrationAction" type="button" hidden>重新开启摄像头 →</button>
+          </div>
+          <div class="calibration-preview" id="calibrationCameraMount"></div>
+        </div>
+      </section>
+      <section class="training-column" id="trainingPage" aria-label="训练区域" hidden>
+        <div class="arena" id="arena">
+          <canvas id="opponentCanvas" aria-label="虚拟拳手出拳动画"></canvas>
+          <div class="session-bar"><div class="session-actions"><button class="button secondary" id="recalibrateButton" type="button" title="重新校准" hidden>重新校准</button><button class="button primary" id="primaryButton" type="button">开始训练</button><button class="settings-toggle" id="settingsToggle" type="button" aria-label="设置" aria-controls="settingsPanel" aria-expanded="false">设置</button></div></div>
+          <div class="attack-label" id="attackLabel" hidden><b class="combo-badge" id="comboBadge" hidden>组合拳 1 / 2</b><span id="punchName">左直拳 · 中线 · 头部</span><small id="punchAdvice">提臂防守、拍击或侧闪</small><div class="attack-track"><i id="attackProgress"></i></div></div>
+          <div class="countdown" id="countdown" hidden>3</div>
+          <div id="trainingCameraMount"></div>
+        </div>
+      </section>
+      <div class="camera-card" id="cameraCard" hidden>
+        <div class="camera-header"><span><i id="cameraDot"></i> <b id="cameraTitle">动作镜像</b></span><span class="camera-actions"><span id="cameraFps">CAM OFF</span></span></div>
+        <div class="camera-view"><video id="video" autoplay muted playsinline></video><canvas id="poseCanvas"></canvas><div id="cameraPlaceholder"><svg viewBox="0 0 100 72" aria-hidden="true"><circle cx="50" cy="22" r="11"/><path d="M27 63v-8c0-12 9-20 23-20s23 8 23 20v8M13 24V9h15m44 0h15v15M13 48v15h15m44 0h15V48"/></svg><span>让头部、双手和腰部入镜</span></div></div>
+      </div>
+      <div class="settings-backdrop" id="settingsBackdrop" hidden></div>
+      <aside class="settings" id="settingsPanel" aria-label="训练设置" hidden>
+        <div class="panel-heading"><h2>设置</h2><button class="settings-close" id="settingsClose" type="button" aria-label="关闭设置">×</button></div>
+        <div class="setting-section"><label class="setting-label" for="frequency">出拳频率</label><div class="frequency-value"><input id="frequencyValue" type="number" min="6" max="240" step="1" value="35" aria-label="每分钟出拳数量"><span>拳 / 分钟</span></div><input id="frequency" type="range" min="6" max="240" step="1" value="35"></div>
+        <div class="setting-section"><label class="setting-label" for="reactionSpeed">反应时间 <output id="reactionSpeedValue">1 / 5</output></label><input id="reactionSpeed" type="range" min="1" max="5" step="1" value="1" aria-label="反应速度，1 为较慢，5 为最快"><div class="reaction-labels"><span>1 · 充裕</span><span>5 · 快速</span></div><p class="setting-note" id="reactionHint">每拳预兆约 0.75 秒</p></div>
+      </aside>
+    </div>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
